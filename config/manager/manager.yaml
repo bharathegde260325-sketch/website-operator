@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: website-operator-system
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: website-operator
+  namespace: website-operator-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: website-operator
+  template:
+    metadata:
+      labels:
+        app: website-operator
+    spec:
+      serviceAccountName: website-operator
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: manager
+          image: website-operator:latest # override with: make deploy IMG=<your image>
+          imagePullPolicy: IfNotPresent
+          args:
+            - --leader-elect
+          ports:
+            - name: metrics
+              containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081
+            initialDelaySeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true

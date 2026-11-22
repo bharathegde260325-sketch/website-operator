@@ -1,0 +1,8 @@
+apiVersion: web.example.com/v1alpha1
+kind: Website
+metadata:
+  name: demo
+spec:
+  image: nginx:1.27
+  replicas: 2
+  port: 80
