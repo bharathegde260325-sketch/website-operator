@@ -17,7 +17,7 @@ spec:
   port: 80            # default 80
 ```
 
-## How it works
+## How the working is 
 
 ```
 Website (CR) ──owns──▶ Deployment ──▶ Pods
