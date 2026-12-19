@@ -70,11 +70,3 @@ docker push <registry>/website-operator:v0.1.0      # or `kind load docker-image
 make deploy IMG=<registry>/website-operator:v0.1.0
 ```
 
-## Notes
-
-- `zz_generated.deepcopy.go` was written by hand to match controller-gen output. `make generate`
-  regenerates it. The CRD and RBAC YAML are also hand-written; if you add fields to the types,
-  update `config/crd/websites.yaml` (or adopt kubebuilder / controller-gen for the full flow).
-- Ideas to extend it: add an Ingress, a finalizer, `Events` via the event recorder, validation
-  webhook, or an envtest-based integration test.
-"# website-operator" 
